@@ -12,7 +12,7 @@ import { XMAS_CHARS, composeLetter, fmt, ledgerRows, xmasImage, type XmasAnswers
  *   3. 왁스는 뚜껑에 붙은 채로 뚜껑이 위로 젖혀진다(안쪽은 안지). V자 입구 너머로 안지와 카드가 보이고, 카드가 올라온다
  *   4. 카드 앞면을 누르면 책처럼 펼쳐진다. 오른쪽 면에 손글씨 편지, 왼쪽 면에 정산 장부(Nice List)
  *      — 편지는 카드 안쪽에 바로 쓰여 있다(속지 없음). 카드 비율은 접었을 때 그대로 — 글이 길면 글씨를 줄여 맞춘다
- *      — 좁은 화면은 한 면씩 본다. 버튼으로 카드를 옆으로 밀어 왼쪽 면(장부)을 본다
+ *      — 좁은 화면은 위로 접힌 카드처럼 연다: 앞면이 위로 넘어가 장부가 위, 편지가 아래에 놓인다(두 면 모두 화면 너비 그대로)
  * → my-obsidian-vault / 50-Plans/M 크리스마스 러너.md
  */
 
@@ -37,8 +37,6 @@ export function XmasCard({
   const to = name.trim() || "러너";
   const [stage, setStage] = useState<Stage>(startOpen ? "card" : "sealed");
   const [opened, setOpened] = useState(false);
-  /** 좁은 화면에서 지금 보는 면 */
-  const [side, setSide] = useState<"right" | "left">("right");
   const wrapRef = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: 320, spread: false });
 
@@ -71,10 +69,7 @@ export function XmasCard({
   }, [stage]);
 
   const letter = useMemo(() => composeLetter(code, answers), [code, answers]);
-  const toggle = () => {
-    setOpened((o) => !o);
-    setSide("right");
-  };
+  const toggle = () => setOpened((o) => !o);
 
   return (
     <div className="xm-wrap" ref={wrapRef} style={{ ["--acc" as string]: c.acc }}>
@@ -86,9 +81,7 @@ export function XmasCard({
             : opened
               ? box.spread
                 ? "오른쪽은 편지, 왼쪽은 올해의 런말정산이에요."
-                : side === "right"
-                  ? "왼쪽 면에는 올해의 런말정산이 적혀 있어요."
-                  : "산타가 정산한 올해의 러닝이에요."
+                : "위는 올해의 런말정산, 아래는 편지예요."
               : `${c.name}에게서 온 카드예요. 카드를 눌러 펼쳐요.`}
       </p>
 
@@ -96,14 +89,9 @@ export function XmasCard({
         <Envelope stage={stage} art={xmasImage(code)} onOpen={openEnvelope} />
       ) : (
         <>
-          <CardScene code={code} answers={answers} to={to} letter={letter} w={box.w} spread={box.spread} opened={opened} side={side} onToggle={toggle} />
+          <CardScene code={code} answers={answers} to={to} letter={letter} w={box.w} spread={box.spread} opened={opened} onToggle={toggle} />
           {opened ? (
             <div className="xm-actions">
-              {!box.spread ? (
-                <button type="button" className="xm-btn" onClick={() => setSide((v) => (v === "right" ? "left" : "right"))}>
-                  {side === "right" ? "← 런말정산 보기" : "편지 보기 →"}
-                </button>
-              ) : null}
               <button type="button" className="xm-btn xm-btn--ghost" onClick={toggle}>
                 카드 닫기
               </button>
@@ -125,7 +113,6 @@ function CardScene({
   w,
   spread,
   opened,
-  side,
   onToggle,
 }: {
   code: XmasCode;
@@ -135,7 +122,6 @@ function CardScene({
   w: number;
   spread: boolean;
   opened: boolean;
-  side: "right" | "left";
   onToggle: () => void;
 }) {
   const c = XMAS_CHARS[code];
@@ -159,8 +145,7 @@ function CardScene({
       className="xm-scene"
       data-opened={opened}
       data-spread={spread}
-      data-side={side}
-      style={{ ["--w" as string]: `${w}px`, ["--h" as string]: `${h}px`, height: h, width: spread ? w * 2 : w }}
+      style={{ ["--w" as string]: `${w}px`, ["--h" as string]: `${h}px`, height: !spread && opened ? h * 2 : h, width: spread ? w * 2 : w }}
     >
       <div className="xm-card">
         <div className="xm-inside">
