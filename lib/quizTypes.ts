@@ -207,7 +207,7 @@ export type QuizMeta = {
    * 일반 질문지와 다른 화면을 쓰는 질문지. 지금은 `"running"` 하나 —
    * 큰 선택 화면 · 사진 단계 · 생성 연출 · 딱지/신문/자격증 결과
    */
-  experience?: "running" | "note" | null;
+  experience?: "running" | "note" | "xmas" | null;
   schedule?: Schedule | null;
   estimatedMinutes?: number | null;
   shuffle?: boolean;
@@ -258,7 +258,7 @@ export type QuizImport =
         tagline?: string;
         disclaimer?: string | null;
         /** 화면 방식 — 채점과 무관해서 공개 뒤에도 바꾼다. 답 · 결과 코드는 그대로다 */
-        experience?: "running" | "note" | null;
+        experience?: "running" | "note" | "xmas" | null;
         /** 목록 노출 순서 — 작을수록 위. 채점과 무관 */
         order?: number;
         /** 추천 연령 — 채점과 무관(2026-11-19) */

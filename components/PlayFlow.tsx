@@ -6,6 +6,7 @@ import { Sheet } from "@/components/Sheet";
 import { getGuestKey } from "@/lib/guestKey";
 import { RunPlay, type RunItem } from "@/components/run/RunPlay";
 import { NotePlay } from "@/components/note/NotePlay";
+import { XmasPlay, type XmasItem } from "@/components/xmas/XmasPlay";
 
 /**
  * 응시 화면 — 한 문항씩.
@@ -48,6 +49,8 @@ export function PlayFlow({
   const [run, setRun] = useState<{ items: RunItem[]; answers: Answer[]; preview: string | null } | null>(null);
   /** 러닝 노트 — 어두운 무대의 선택 화면으로 넘긴다 */
   const [note, setNote] = useState<{ items: Item[]; answers: Answer[] } | null>(null);
+  /** 런말정산 — 크리스마스 카드 무대의 선택 화면으로 넘긴다 */
+  const [xmas, setXmas] = useState<{ items: XmasItem[]; answers: Answer[] } | null>(null);
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
   const [at, setAt] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -74,6 +77,10 @@ export function PlayFlow({
       }
       if (data.quiz?.experience === "note") {
         setNote({ items: data.items ?? [], answers: data.answers ?? [] });
+        return;
+      }
+      if (data.quiz?.experience === "xmas") {
+        setXmas({ items: data.items ?? [], answers: data.answers ?? [] });
         return;
       }
       setItems(data.items ?? []);
@@ -156,6 +163,17 @@ export function PlayFlow({
         quiz={quiz}
         items={note.items}
         initialAnswers={note.answers}
+      />
+    );
+  }
+  if (xmas && quiz) {
+    return (
+      <XmasPlay
+        attemptId={attemptId}
+        resultPath={resultPath}
+        quiz={quiz}
+        items={xmas.items}
+        initialAnswers={xmas.answers}
       />
     );
   }

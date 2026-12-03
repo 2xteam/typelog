@@ -12,7 +12,7 @@ import { AGE_MAX } from "@/lib/ageRange";
 import { flattenItems, randomAnswers, score, seeded } from "@/lib/scoring";
 
 /** 질문지 화면 방식 — null 이면 일반 응시 · 결과 화면 */
-const EXPERIENCES = ["running", "note"];
+const EXPERIENCES = ["running", "note", "xmas"];
 
 /**
  * 등록 JSON 을 기계가 검사한다.

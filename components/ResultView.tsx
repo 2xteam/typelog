@@ -8,6 +8,7 @@ import { getGuestKey } from "@/lib/guestKey";
 import { useSession } from "@/lib/useSession";
 import { RunResult, type RunPayload } from "@/components/run/RunResult";
 import { NoteResult, type NotePayload } from "@/components/note/NoteResult";
+import { XmasResult, type XmasPayload } from "@/components/xmas/XmasResult";
 import "@/components/note/note.css";
 
 /**
@@ -270,6 +271,34 @@ export function ResultView({
           {data.isOwner ? <p className="result-fineprint">🔗 이 결과는 링크로 공유할 수 있어요. 받은 사람도 바로 참여해 볼 수 있어요.</p> : null}
           {shareBox}
           {!bare ? <p className="result-fineprint">🔗 결과 링크로는 이 {kitOfSlug(data.quiz.slug).brandKo} 카드가 보여요.</p> : null}
+        </Sheet>
+      </>
+    );
+  }
+
+  /** 런말정산 — 봉투 · 크리스마스 카드 · 편지 · 영수증 */
+  if (quiz.experience === "xmas") {
+    return (
+      <>
+        <XmasResult data={data as unknown as XmasPayload} attemptId={attemptId} />
+        <Sheet center eyebrow="AGAIN" headline={bare ? "다른 타입도 궁금하죠?" : "다시 해볼까요?"}>
+          <div style={{ display: "flex", gap: 10, marginTop: 18, justifyContent: "center", flexWrap: "wrap" }}>
+            <Link className="btn btn--primary" href="/types">
+              {bare ? "타입로그 둘러보기 →" : "다른 것도 해보기 →"}
+            </Link>
+            {data.isOwner ? (
+              <button type="button" className="btn btn--ghost" onClick={() => void share()}>
+                카드 링크 공유하기
+              </button>
+            ) : null}
+            {!isGuest && !bare ? (
+              <Link className="btn btn--ghost" href="/records">
+                내 기록 보기
+              </Link>
+            ) : null}
+          </div>
+          {data.isOwner ? <p className="result-fineprint">🔗 카드 링크를 받은 사람도 봉투를 열어 볼 수 있고, 바로 참여해 볼 수 있어요.</p> : null}
+          {shareBox}
         </Sheet>
       </>
     );

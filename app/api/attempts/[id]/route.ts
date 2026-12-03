@@ -309,6 +309,14 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
         value = sec;
         // 세계기록보다 빨라도 받는다 — 현상수배(빠름)로 간다(사용자 2026-11-17). lib/record.ts wantedFor
       }
+      if (target.type === "integer") {
+        // 척도 범위 밖의 숫자는 받지 않는다 — 런말정산의 올해 거리(0~10,000km)도 integer 다
+        const n = Math.round(Number(value));
+        const min = target.scale?.min ?? Number.NEGATIVE_INFINITY;
+        const max = target.scale?.max ?? Number.POSITIVE_INFINITY;
+        if (!Number.isFinite(n) || n < min || n > max) return badRequest("숫자를 다시 봐 주세요.");
+        value = n;
+      }
       const prev = (attempt.answers ?? []).find((a) => a.linkId === linkId);
       if (prev) {
         // 답을 고치는 것은 정상이다. 마지막 값만 남기되 횟수를 센다

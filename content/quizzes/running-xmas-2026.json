@@ -1,0 +1,457 @@
+{
+  "$schema": "typelog/quiz/v1",
+  "mode": "upsert",
+  "_note": "산타가 정산해주는 2026 런말정산 — 올해 거리 구간 × 혼자/같이로 크리스마스 캐릭터 10명. 결과는 캐릭터 카드(봉투 → 카드 → 편지)와 런말정산 영수증. 편지는 components/xmas/letter.ts 가 답으로 조합한다. → my-obsidian-vault / 50-Plans/M 크리스마스 러너.md (2026-12-03) 카드 그림은 public/xmas/<code>.jpg (gpt-image 생성, 자체 제작) — resultTypes.imageUrl 은 https 만 받아서 비워 두고 화면이 코드로 고른다.",
+  "quiz": {
+    "slug": "running-xmas-2026",
+    "title": "산타가 정산해주는 2026 런말정산",
+    "tagline": "올해 달린 거리로 받는 크리스마스 카드 🎄🏃",
+    "category": "sport",
+    "ageRange": {
+      "min": 19,
+      "max": null
+    },
+    "cover": {
+      "emoji": "🎄",
+      "imageUrl": null
+    },
+    "order": 0,
+    "shuffle": false,
+    "experience": "xmas",
+    "disclaimer": "크리스마스 영화 · 동화 속 캐릭터 이름을 재미로 빌려 왔어요. 각 작품과는 관련이 없어요."
+  },
+  "outcomes": [
+    {
+      "id": "km",
+      "kind": "sum",
+      "label": "올해 달린 거리"
+    }
+  ],
+  "items": [
+    {
+      "linkId": "xmas_km",
+      "type": "integer",
+      "text": "올해 몇 km 달렸어요?",
+      "emoji": "🗺️",
+      "note": "러닝 앱의 올해 누적 거리를 넣어 주세요. 대충이어도 괜찮아요.",
+      "required": true,
+      "scale": {
+        "min": 0,
+        "max": 10000
+      },
+      "coefficient": {
+        "km": 1
+      }
+    },
+    {
+      "linkId": "xmas_with",
+      "type": "choice",
+      "text": "주로 누구랑 달렸어요?",
+      "emoji": "🧣",
+      "required": true,
+      "options": [
+        {
+          "oid": "solo",
+          "text": "혼자 달렸어요",
+          "emoji": "🎧"
+        },
+        {
+          "oid": "crew",
+          "text": "같이 달렸어요",
+          "emoji": "👟"
+        }
+      ]
+    },
+    {
+      "linkId": "xmas_when",
+      "type": "choice",
+      "text": "주로 언제 달렸어요?",
+      "emoji": "🕯️",
+      "required": true,
+      "options": [
+        {
+          "oid": "dawn",
+          "text": "출근 전 새벽",
+          "emoji": "🌅"
+        },
+        {
+          "oid": "lunch",
+          "text": "점심시간",
+          "emoji": "🥪"
+        },
+        {
+          "oid": "night",
+          "text": "퇴근 후 밤",
+          "emoji": "🌙"
+        },
+        {
+          "oid": "weekend",
+          "text": "주말",
+          "emoji": "☀️"
+        }
+      ]
+    },
+    {
+      "linkId": "xmas_work",
+      "type": "choice",
+      "text": "올해 일은 어땠어요?",
+      "emoji": "💼",
+      "required": true,
+      "options": [
+        {
+          "oid": "busy",
+          "text": "정신없이 바빴어요",
+          "emoji": "🔥"
+        },
+        {
+          "oid": "ok",
+          "text": "그럭저럭 지나갔어요",
+          "emoji": "☕"
+        },
+        {
+          "oid": "rest",
+          "text": "숨 고르는 해였어요",
+          "emoji": "🌿"
+        }
+      ]
+    },
+    {
+      "linkId": "xmas_hard",
+      "type": "choice",
+      "text": "올해 가장 힘들었던 순간은?",
+      "emoji": "🥶",
+      "required": true,
+      "options": [
+        {
+          "oid": "heat",
+          "text": "한여름 더위",
+          "emoji": "🌞"
+        },
+        {
+          "oid": "cold",
+          "text": "한겨울 추위",
+          "emoji": "❄️"
+        },
+        {
+          "oid": "injury",
+          "text": "부상",
+          "emoji": "🩹"
+        },
+        {
+          "oid": "ot",
+          "text": "야근 다음 날",
+          "emoji": "🌃"
+        },
+        {
+          "oid": "lazy",
+          "text": "나가기 싫은 마음",
+          "emoji": "🛋️"
+        }
+      ]
+    },
+    {
+      "linkId": "xmas_proud",
+      "type": "choice",
+      "text": "올해 가장 뿌듯했던 순간은?",
+      "emoji": "🏅",
+      "required": true,
+      "options": [
+        {
+          "oid": "race",
+          "text": "대회 완주",
+          "emoji": "🏁"
+        },
+        {
+          "oid": "pb",
+          "text": "기록 경신",
+          "emoji": "⏱️"
+        },
+        {
+          "oid": "steady",
+          "text": "꾸준히 나간 것",
+          "emoji": "📅"
+        },
+        {
+          "oid": "people",
+          "text": "같이 뛴 사람들",
+          "emoji": "🤝"
+        }
+      ]
+    },
+    {
+      "linkId": "xmas_wish",
+      "type": "choice",
+      "text": "내년에 산타에게 바라는 건?",
+      "emoji": "🎁",
+      "required": true,
+      "options": [
+        {
+          "oid": "full",
+          "text": "풀코스 완주",
+          "emoji": "🏃"
+        },
+        {
+          "oid": "safe",
+          "text": "부상 없는 한 해",
+          "emoji": "💪"
+        },
+        {
+          "oid": "more",
+          "text": "더 자주 달리기",
+          "emoji": "📈"
+        },
+        {
+          "oid": "mate",
+          "text": "같이 뛸 사람",
+          "emoji": "💌"
+        }
+      ]
+    }
+  ],
+  "resolver": {
+    "strategy": "rules",
+    "rules": [
+      {
+        "when": {
+          "all": [
+            {
+              "answer": "xmas_km",
+              "lte": 149
+            },
+            {
+              "answer": "xmas_with",
+              "eq": "solo"
+            }
+          ]
+        },
+        "code": "kevin"
+      },
+      {
+        "when": {
+          "answer": "xmas_km",
+          "lte": 149
+        },
+        "code": "snowman"
+      },
+      {
+        "when": {
+          "all": [
+            {
+              "answer": "xmas_km",
+              "lte": 499
+            },
+            {
+              "answer": "xmas_with",
+              "eq": "solo"
+            }
+          ]
+        },
+        "code": "grinch"
+      },
+      {
+        "when": {
+          "answer": "xmas_km",
+          "lte": 499
+        },
+        "code": "gingerbread"
+      },
+      {
+        "when": {
+          "all": [
+            {
+              "answer": "xmas_km",
+              "lte": 999
+            },
+            {
+              "answer": "xmas_with",
+              "eq": "solo"
+            }
+          ]
+        },
+        "code": "nutcracker"
+      },
+      {
+        "when": {
+          "answer": "xmas_km",
+          "lte": 999
+        },
+        "code": "elf"
+      },
+      {
+        "when": {
+          "all": [
+            {
+              "answer": "xmas_km",
+              "lte": 1999
+            },
+            {
+              "answer": "xmas_with",
+              "eq": "solo"
+            }
+          ]
+        },
+        "code": "scrooge"
+      },
+      {
+        "when": {
+          "answer": "xmas_km",
+          "lte": 1999
+        },
+        "code": "rudolph"
+      },
+      {
+        "when": {
+          "answer": "xmas_with",
+          "eq": "solo"
+        },
+        "code": "jack"
+      },
+      {
+        "when": true,
+        "code": "santa"
+      }
+    ]
+  },
+  "resultTypes": [
+    {
+      "code": "kevin",
+      "name": "케빈",
+      "subtitle": "0~150km · 혼자",
+      "emoji": "🏠",
+      "color": "#a8322a",
+      "content": {
+        "summary": "집을 지키며 혼자서도 신나게 달린 홈트파예요.",
+        "strengths": [
+          "혼자서도 잘 놀아요",
+          "작은 공간도 러닝 코스로 바꿔요"
+        ]
+      }
+    },
+    {
+      "code": "snowman",
+      "name": "올라프",
+      "subtitle": "0~150km · 같이",
+      "emoji": "⛄",
+      "color": "#c8322b",
+      "content": {
+        "summary": "친구들이 불러 주면 나타나는 겨울 시즌 러너예요.",
+        "strengths": [
+          "함께라면 금방 녹아들어요",
+          "첫 메달의 기쁨을 알아요"
+        ]
+      }
+    },
+    {
+      "code": "grinch",
+      "name": "그린치",
+      "subtitle": "150~500km · 혼자",
+      "emoji": "💚",
+      "color": "#5f8f1c",
+      "content": {
+        "summary": "투덜대며 나갔지만 올해 심장이 세 배 커진 러너예요.",
+        "strengths": [
+          "싫다면서 결국 나가요",
+          "혼자 산길도 거뜬해요"
+        ]
+      }
+    },
+    {
+      "code": "gingerbread",
+      "name": "진저브레드맨",
+      "subtitle": "150~500km · 같이",
+      "emoji": "🍪",
+      "color": "#b0552a",
+      "content": {
+        "summary": "짧고 빠르게, 쿠키 친구들과 우르르 달린 러너예요.",
+        "strengths": [
+          "스피드를 즐겨요",
+          "크루 분위기를 띄워요"
+        ]
+      }
+    },
+    {
+      "code": "nutcracker",
+      "name": "호두까기 인형",
+      "subtitle": "500~1,000km · 혼자",
+      "emoji": "🎖️",
+      "color": "#a51c24",
+      "content": {
+        "summary": "자세도 루틴도 각 잡힌 정석 러너예요.",
+        "strengths": [
+          "루틴을 지켜요",
+          "자세가 반듯해요"
+        ]
+      }
+    },
+    {
+      "code": "elf",
+      "name": "엘프",
+      "subtitle": "500~1,000km · 같이",
+      "emoji": "🧝",
+      "color": "#2f7a46",
+      "content": {
+        "summary": "공방처럼 크루와 묵묵히 거리를 쌓은 러너예요.",
+        "strengths": [
+          "출석률이 높아요",
+          "크루를 굴러가게 해요"
+        ]
+      }
+    },
+    {
+      "code": "scrooge",
+      "name": "스크루지",
+      "subtitle": "1,000~2,000km · 혼자",
+      "emoji": "⌚",
+      "color": "#7a2a2a",
+      "content": {
+        "summary": "1초도 공짜로 내주지 않은 기록 장인이에요.",
+        "strengths": [
+          "페이스를 꼼꼼히 챙겨요",
+          "낭비 없는 훈련을 해요"
+        ]
+      }
+    },
+    {
+      "code": "rudolph",
+      "name": "루돌프",
+      "subtitle": "1,000~2,000km · 같이",
+      "emoji": "🦌",
+      "color": "#c8322b",
+      "content": {
+        "summary": "크루 맨 앞에서 길을 비춘 페이서예요.",
+        "strengths": [
+          "앞에서 끌어 줘요",
+          "크루가 믿고 따라와요"
+        ]
+      }
+    },
+    {
+      "code": "jack",
+      "name": "잭 스켈레톤",
+      "subtitle": "2,000km~ · 혼자",
+      "emoji": "🎃",
+      "color": "#d06a17",
+      "content": {
+        "summary": "남들이 잠든 밤에도 멀리 달린 집념의 러너예요.",
+        "strengths": [
+          "거리 앞에서 지치지 않아요",
+          "밤길도 두렵지 않아요"
+        ]
+      }
+    },
+    {
+      "code": "santa",
+      "name": "산타클로스",
+      "subtitle": "2,000km~ · 같이",
+      "emoji": "🎅",
+      "color": "#a51c24",
+      "content": {
+        "summary": "1년에 지구 한 바퀴를 달리고 크루에 응원을 나눈 러너예요.",
+        "strengths": [
+          "엄청난 거리를 쌓았어요",
+          "주변에 힘을 나눠 줘요"
+        ]
+      }
+    }
+  ]
+}
