@@ -46,10 +46,11 @@ export const XMAS_CHARS: Record<XmasCode, XmasChar> = {
   },
   polarbear: {
     name: "북극곰", en: "Polar Bear", band: "150~500km · 혼자", acc: "#2f4f86",
-    gear: ["빨간 땀 밴드", "줄자 한 줄", "빨간 러닝화"],
-    line: "올해 줄자가 한 칸씩 줄어드는 걸 저도 봤어요. 얼음 위를 혼자 묵묵히 달린 날들이 몸에 그대로 남았어요.",
-    ps: "체중계는 일주일에 한 번만 봐요. 매일 보면 얼음이 녹아요.", sign: "🐻",
+    gear: ["빨간 땀 밴드", "허리 줄자", "빨간 러닝화"],
+    line: "허리 줄자가 한 칸씩 줄어드는 걸 저도 봤어요. 얼음 위에 혼자 찍어 온 운동화 발자국이 고스란히 몸에 남았어요.",
+    ps: "줄자는 한 달에 한 번만 재요. 매일 재면 얼음보다 마음이 먼저 녹아요.", sign: "🐻",
   },
+
 
   gingerbread: {
     name: "진저브레드맨", en: "Gingerbread Man", band: "150~500km · 같이", acc: "#b0552a",
