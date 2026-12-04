@@ -171,7 +171,13 @@ function CardScene({
     const dy = e.clientY - g.y;
     if (g.horiz === null && Math.hypot(dx, dy) > 8) {
       g.horiz = Math.abs(dx) > Math.abs(dy);
-      if (g.horiz && opened) (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      if (g.horiz && opened) {
+        try {
+          (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+        } catch {
+          /* 이미 끝난 포인터 — 끌기는 그대로 이어 간다 */
+        }
+      }
     }
     if (g.horiz && opened) setDrag(dx);
   };
@@ -219,6 +225,9 @@ function CardScene({
             <div className="xm-txt-ps">{letter.ps}</div>
           </div>
         </div>
+        {/* 종이 두께 — 안쪽 장의 뒷면과 네 옆면 */}
+        <div className="xm-in-back" aria-hidden="true" />
+        <Edges leaf="in" />
 
         <div
           className="xm-cover"
@@ -245,6 +254,7 @@ function CardScene({
             </div>
           </div>
           <div className="xm-cback">{ledger}</div>
+          <Edges leaf="cover" />
         </div>
       </div>
     </div>
@@ -388,6 +398,17 @@ function LetterOpener() {
       <circle cx="13" cy="28" r="11" fill={`url(#brass-${id})`} stroke="#6b4a10" strokeWidth=".8" />
       <circle cx="10" cy="24" r="3" fill="#fff6d0" opacity=".7" />
     </svg>
+  );
+}
+
+/** 카드 한 장의 옆면 넷 — 두께(--t)만큼 세운 띠. 앞면 장은 z 0~t, 안쪽 장은 z -t~0 */
+function Edges({ leaf }: { leaf: "in" | "cover" }) {
+  return (
+    <>
+      {(["l", "r", "t", "b"] as const).map((side) => (
+        <span key={side} className={`xm-edge xm-edge-${side} xm-edge--${leaf}`} aria-hidden="true" />
+      ))}
+    </>
   );
 }
 

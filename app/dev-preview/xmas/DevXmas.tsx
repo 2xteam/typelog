@@ -14,8 +14,8 @@ type Q = { quiz: { title: string; cover?: { emoji?: string }; disclaimer?: strin
 
 /** 캐릭터만 바꿔 볼 때 쓰는 답 — 구간 가운데 거리 */
 const SAMPLE_KM: Record<XmasCode, number> = {
-  kevin: 87, snowman: 120, grinch: 342, gingerbread: 410, nutcracker: 768,
-  elf: 912, scrooge: 1480, rudolph: 1234, jack: 2630, santa: 3100,
+  elsa: 87, snowman: 120, polarbear: 342, gingerbread: 410, nutcracker: 768,
+  elf: 912, anna: 1480, rudolph: 1234, jack: 2630, santa: 3100,
 };
 
 export function DevXmas({ quiz }: { quiz: Q }) {

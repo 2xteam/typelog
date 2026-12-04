@@ -8,13 +8,13 @@
  */
 
 export type XmasCode =
-  | "kevin"
+  | "elsa"
   | "snowman"
-  | "grinch"
+  | "polarbear"
   | "gingerbread"
   | "nutcracker"
   | "elf"
-  | "scrooge"
+  | "anna"
   | "rudolph"
   | "jack"
   | "santa";
@@ -31,24 +31,26 @@ export type XmasChar = {
 };
 
 export const XMAS_CHARS: Record<XmasCode, XmasChar> = {
-  kevin: {
-    name: "케빈", en: "Kevin", band: "0~150km · 혼자", acc: "#a8322a",
-    gear: ["오버사이즈 헤드폰", "손목보다 큰 러닝시계", "물려받은 큰 러닝화"],
-    line: "혼자서도 집을 지키며 끝까지 해낸 사람, 그게 당신이에요. 올해 거실 트레드밀은 당신 덕에 쉴 틈이 없었어요.",
-    ps: "헤드폰 볼륨은 조금만 줄여요. 엄마가 부르는 소리 들리게.", sign: "🏠",
+  elsa: {
+    name: "엘사", en: "Elsa", band: "0~150km · 혼자", acc: "#4f74b0",
+    gear: ["얼음 트레드밀", "눈송이 스톱워치", "코코아 한 잔"],
+    line: "성 밖으로 한 발짝 나가기가 제일 어렵다는 거, 저도 알아요. 올해 성 안에서 쌓은 걸음도 다 거리예요.",
+    ps: "내년엔 문 열고 한 번 나가 봐요. 바람이 생각보다 시원해요.", sign: "❄️",
   },
+
   snowman: {
     name: "올라프", en: "Olaf", band: "0~150km · 같이", acc: "#c8322b",
     gear: ["가벼운 러닝화", "첫 완주 메달", "따뜻한 포옹"],
     line: "같이 뛰어 준 사람들 덕에 녹지 않고 여기까지 왔어요. 겨울에 잠깐 나와도, 나왔다는 게 중요해요.",
     ps: "따뜻한 포옹은 언제든 환영이에요. 달리고 나서 하는 포옹은 더 좋고요.", sign: "⛄",
   },
-  grinch: {
-    name: "그린치", en: "The Grinch", band: "150~500km · 혼자", acc: "#5f8f1c",
-    gear: ["미러 러닝 선글라스", "트레일 러닝화", "형광 바람막이"],
-    line: "인정하기 싫지만… 올해 당신, 꽤 멋졌어요. 투덜대며 나간 날들 덕에 심장이 세 배는 커졌을걸요.",
-    ps: "선글라스는 멋으로 쓰는 거 아니에요. 진짜예요.", sign: "💚",
+  polarbear: {
+    name: "북극곰", en: "Polar Bear", band: "150~500km · 혼자", acc: "#2f4f86",
+    gear: ["빨간 땀 밴드", "줄자 한 줄", "빨간 러닝화"],
+    line: "올해 줄자가 한 칸씩 줄어드는 걸 저도 봤어요. 얼음 위를 혼자 묵묵히 달린 날들이 몸에 그대로 남았어요.",
+    ps: "체중계는 일주일에 한 번만 봐요. 매일 보면 얼음이 녹아요.", sign: "🐻",
   },
+
   gingerbread: {
     name: "진저브레드맨", en: "Gingerbread Man", band: "150~500km · 같이", acc: "#b0552a",
     gear: ["아이싱 무늬 반다나", "가벼운 레이싱화", "쿠키 번호표"],
@@ -67,12 +69,13 @@ export const XMAS_CHARS: Record<XmasCode, XmasChar> = {
     line: "크루 단톡방 출석 체크, 올해 당신 이름 옆엔 동그라미가 가득해요. 공방이 굴러간 건 당신 같은 사람 덕분이에요.",
     ps: "줄무늬 양말 한 켤레, 선물 자루에 몰래 넣어 뒀어요.", sign: "🧝",
   },
-  scrooge: {
-    name: "스크루지", en: "Ebenezer Scrooge", band: "1,000~2,000km · 혼자", acc: "#7a2a2a",
-    gear: ["줄 달린 러닝시계", "러닝 선글라스", "러닝화"],
-    line: "1초도 공짜로 내주지 않았다는 거, 장부에 똑똑히 적어 뒀어요. 그 깐깐함이 올해 당신을 여기까지 데려왔어요.",
-    ps: "시계는 주머니에, 기록은 마음에. 흠흠.", sign: "⌚",
+  anna: {
+    name: "안나", en: "Anna", band: "1,000~2,000km · 혼자", acc: "#b0306a",
+    gear: ["자수 러닝 재킷", "니트 헤어밴드", "트레일 러닝화"],
+    line: "넘어져도 바로 일어나서 또 뛰었죠. 일도 러닝도, 올해 당신만큼 열심히 산 사람은 못 봤어요.",
+    ps: "가끔은 멈춰서 해 뜨는 것도 봐요. 그것도 훈련이에요.", sign: "🌅",
   },
+
   rudolph: {
     name: "루돌프", en: "Rudolph", band: "1,000~2,000km · 같이", acc: "#c8322b",
     gear: ["빨간 러닝 반다나", "반사 러닝 조끼", "페이서 깃발"],

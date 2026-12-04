@@ -21,10 +21,10 @@ import type { Item } from "@/lib/quizTypes";
  */
 
 const BANDS: { label: string; solo: XmasCode; crew: XmasCode }[] = [
-  { label: "0 ~ 150km", solo: "kevin", crew: "snowman" },
-  { label: "150 ~ 500km", solo: "grinch", crew: "gingerbread" },
+  { label: "0 ~ 150km", solo: "elsa", crew: "snowman" },
+  { label: "150 ~ 500km", solo: "polarbear", crew: "gingerbread" },
   { label: "500 ~ 1,000km", solo: "nutcracker", crew: "elf" },
-  { label: "1,000 ~ 2,000km", solo: "scrooge", crew: "rudolph" },
+  { label: "1,000 ~ 2,000km", solo: "anna", crew: "rudolph" },
   { label: "2,000km ~", solo: "jack", crew: "santa" },
 ];
 
