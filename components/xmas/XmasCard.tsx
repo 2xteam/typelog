@@ -8,11 +8,14 @@ import { XMAS_CHARS, composeLetter, fmt, ledgerRows, xmasImage, type XmasAnswers
  *
  * 실제 카드를 받는 순서를 그대로 밟는다.
  *   1. 빨간 봉투 뒷면(넓은 삼각 뚜껑). 뚜껑 끝을 금색 실링왁스가 붙잡고 있다. 몸통 위쪽의 V자 입구는 뚜껑에 가려 있다
- *   2. 봉투를 누르면 편지 칼(레터 오프너)이 나타나 왁스 왼쪽 아래에서 오른쪽 위로, 날의 면으로 왁스 밑을 저미듯 지나간다
- *   3. 왁스는 뚜껑에 붙은 채로 뚜껑이 위로 젖혀진다(안쪽은 안지). V자 입구 너머로 안지와 카드가 보이고, 카드가 올라온다
+ *   2. 봉투를 누르면 편지 칼(레터 오프너)이 나타나 뚜껑 안쪽(뚜껑과 몸통 사이)으로 날을 밀어 넣으며
+ *      왼쪽 아래에서 오른쪽 위로 왁스 밑을 저민다. 손잡이는 오른쪽 아래, 날끝은 왼쪽 위
+ *   3. 왁스는 뚜껑에 붙은 채로 뚜껑이 위로 젖혀진다(안쪽은 안지). 카드는 봉투에 가로로 눕혀 들어 있다가
+ *      빠져나오면서 세로로 돌아 선다
  *   4. 카드 앞면을 누르면 책처럼 펼쳐진다. 오른쪽 면에 손글씨 편지, 왼쪽 면에 정산 장부(Nice List)
  *      — 편지는 카드 안쪽에 바로 쓰여 있다(속지 없음). 카드 비율은 접었을 때 그대로 — 글이 길면 글씨를 줄여 맞춘다
- *      — 좁은 화면은 위로 접힌 카드처럼 연다: 앞면이 위로 넘어가 장부가 위, 편지가 아래에 놓인다(두 면 모두 화면 너비 그대로)
+ *      — 좁은 화면: 누르면 끝까지 펼친 뒤 반대로 접어(앞면이 뒤로) 편지 면이 앞에 온다.
+ *        한 번 더 누르면 카드가 뒤집혀 장부 면이 보이고, 그다음부터는 러닝 노트처럼 옆으로 밀어 뒤집는다
  * → my-obsidian-vault / 50-Plans/M 크리스마스 러너.md
  */
 
@@ -37,6 +40,8 @@ export function XmasCard({
   const to = name.trim() || "러너";
   const [stage, setStage] = useState<Stage>(startOpen ? "card" : "sealed");
   const [opened, setOpened] = useState(false);
+  /** 좁은 화면 — 반대로 접은 카드를 뒤집은 각도(180의 배수) */
+  const [rot, setRot] = useState(0);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: 320, spread: false });
 
@@ -64,12 +69,16 @@ export function XmasCard({
     }
     setStage("slicing");
     window.setTimeout(() => setStage("opening"), 1500);
-    window.setTimeout(() => setStage("pulling"), 2400);
-    window.setTimeout(() => setStage("card"), 3400);
+    window.setTimeout(() => setStage("pulling"), 2650);
+    window.setTimeout(() => setStage("card"), 4050);
   }, [stage]);
 
   const letter = useMemo(() => composeLetter(code, answers), [code, answers]);
-  const toggle = () => setOpened((o) => !o);
+  const toggle = () => {
+    setOpened((o) => !o);
+    setRot(0);
+  };
+  const showingLedger = Math.round(Math.abs(rot) / 180) % 2 === 1;
 
   return (
     <div className="xm-wrap" ref={wrapRef} style={{ ["--acc" as string]: c.acc }}>
@@ -81,7 +90,9 @@ export function XmasCard({
             : opened
               ? box.spread
                 ? "오른쪽은 편지, 왼쪽은 올해의 런말정산이에요."
-                : "위는 올해의 런말정산, 아래는 편지예요."
+                : showingLedger
+                  ? "옆으로 밀거나 누르면 다시 편지가 보여요."
+                  : "한 번 더 누르면 뒷면(런말정산)이 보여요. 옆으로 밀어도 뒤집혀요."
               : `${c.name}에게서 온 카드예요. 카드를 눌러 펼쳐요.`}
       </p>
 
@@ -89,7 +100,7 @@ export function XmasCard({
         <Envelope stage={stage} art={xmasImage(code)} onOpen={openEnvelope} />
       ) : (
         <>
-          <CardScene code={code} answers={answers} to={to} letter={letter} w={box.w} spread={box.spread} opened={opened} onToggle={toggle} />
+          <CardScene code={code} answers={answers} to={to} letter={letter} w={box.w} spread={box.spread} opened={opened} onToggle={toggle} rot={rot} setRot={setRot} />
           {opened ? (
             <div className="xm-actions">
               <button type="button" className="xm-btn xm-btn--ghost" onClick={toggle}>
@@ -114,6 +125,8 @@ function CardScene({
   spread,
   opened,
   onToggle,
+  rot,
+  setRot,
 }: {
   code: XmasCode;
   answers: XmasAnswers;
@@ -123,6 +136,8 @@ function CardScene({
   spread: boolean;
   opened: boolean;
   onToggle: () => void;
+  rot: number;
+  setRot: React.Dispatch<React.SetStateAction<number>>;
 }) {
   const c = XMAS_CHARS[code];
   const h = Math.round(w * 1.56);
@@ -140,14 +155,56 @@ function CardScene({
 
   const ledger = <Ledger to={to} code={code} answers={answers} />;
 
+  // ── 좁은 화면의 손가락 — 누르면 펼치기/뒤집기, 옆으로 밀면 뒤집기(러닝 노트 NoteDeck 와 같은 규칙) ──
+  const gesture = useRef<{ x: number; y: number; id: number; horiz: boolean | null } | null>(null);
+  const [drag, setDrag] = useState<number | null>(null);
+  const flipDeg = drag === null ? 0 : Math.sign(drag) * Math.min(180, (Math.abs(drag) / w) * 180);
+  const mobile = !spread;
+  const onDown = (e: React.PointerEvent) => {
+    if (!mobile) return;
+    gesture.current = { x: e.clientX, y: e.clientY, id: e.pointerId, horiz: null };
+  };
+  const onMove = (e: React.PointerEvent) => {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId) return;
+    const dx = e.clientX - g.x;
+    const dy = e.clientY - g.y;
+    if (g.horiz === null && Math.hypot(dx, dy) > 8) {
+      g.horiz = Math.abs(dx) > Math.abs(dy);
+      if (g.horiz && opened) (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    }
+    if (g.horiz && opened) setDrag(dx);
+  };
+  const onUp = (e: React.PointerEvent, cancelled = false) => {
+    const g = gesture.current;
+    gesture.current = null;
+    setDrag(null);
+    if (!g || g.id !== e.pointerId || cancelled) return;
+    const dx = e.clientX - g.x;
+    const dy = e.clientY - g.y;
+    if (Math.hypot(dx, dy) < 8) {
+      if (!opened) onToggle();
+      else setRot((v) => v - 180);
+      return;
+    }
+    if (!opened || !g.horiz) return;
+    if (dx < -w * 0.3) setRot((v) => v - 180);
+    else if (dx > w * 0.3) setRot((v) => v + 180);
+  };
+
   return (
     <div
       className="xm-scene"
       data-opened={opened}
       data-spread={spread}
-      style={{ ["--w" as string]: `${w}px`, ["--h" as string]: `${h}px`, height: !spread && opened ? h * 2 : h, width: spread ? w * 2 : w }}
+      data-drag={drag !== null ? "true" : undefined}
+      style={{ ["--w" as string]: `${w}px`, ["--h" as string]: `${h}px`, height: h, width: spread ? w * 2 : w }}
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onPointerUp={(e) => onUp(e)}
+      onPointerCancel={(e) => onUp(e, true)}
     >
-      <div className="xm-card">
+      <div className="xm-card" style={mobile ? { transform: `rotateY(${rot + flipDeg}deg)` } : undefined}>
         <div className="xm-inside">
           <div className="xm-letter" ref={letterRef} style={{ fontSize: fs }}>
             <div className="xm-txt-to">
@@ -165,14 +222,15 @@ function CardScene({
 
         <div
           className="xm-cover"
-          onClick={onToggle}
+          onClick={mobile ? undefined : onToggle}
           role="button"
           tabIndex={0}
           aria-label={opened ? "카드 닫기" : "카드 펼치기"}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              onToggle();
+              if (mobile && opened) setRot((v) => v - 180);
+              else onToggle();
             }
           }}
         >
@@ -265,64 +323,70 @@ function Envelope({ stage, art, onOpen }: { stage: Stage; art: string; onOpen: (
       }}
     >
       <div className="xm-env-inner" />
-      <div className="xm-env-peek">
-        <div style={{ backgroundImage: `url(${art})` }} />
+      {/* 카드 — 봉투에 가로로 눕혀 들어 있다(세로 카드라서). 빼낼 때 돌아 서며 나온다 */}
+      <div className="xm-env-card">
+        <div className="xm-env-card-art" style={{ backgroundImage: `url(${art})` }} />
+        <div className="xm-env-card-mc">Merry Christmas</div>
       </div>
       {/* 몸통 — 위가 V자로 파인 주머니. 닫혀 있으면 V는 뚜껑에 가려지고, 열면 V 너머로 안지와 카드가 보인다 */}
       <div className="xm-env-body">
         <div />
       </div>
+      {/* 칼은 몸통 위 · 뚜껑 밑 — 날이 뚜껑 안쪽으로 들어가면 가려진다 */}
+      <LetterOpener />
       <div className="xm-env-flap">
         <div className="xm-env-flap-front">
           <div className="xm-env-flap-paper">
             <div className="xm-env-mc">Merry Christmas</div>
           </div>
-          {/* 칼은 뚜껑 종이 위 · 왁스 밑을 지나간다 */}
-          <LetterOpener />
           {/* 왁스는 뚜껑에 붙어 있다 — 뚜껑과 같이 젖혀진다 */}
           <div className="xm-seal-wrap" aria-hidden="true">
             <WaxSeal />
           </div>
         </div>
         <div className="xm-env-flap-back" />
+        {/* 왁스 아랫면 — 뚜껑을 젖히면 왁스는 바깥면에 붙어 뒤로 넘어가고, 뚜껑 끝 밖으로 나와 있던 부분만 위로 보인다 */}
+        <div className="xm-seal-under" aria-hidden="true">
+          <WaxSeal under />
+        </div>
       </div>
     </div>
   );
 }
 
 /**
- * 편지 칼(레터 오프너) — 은색 날 + 장식 있는 황동 손잡이.
+ * 편지 칼(레터 오프너) — 은색 날 + 장식 있는 황동 손잡이(아이 손가락 굵기).
  * 요소의 오른쪽 가운데가 칼끝이다(회전 · 이동의 기준점).
  */
 function LetterOpener() {
   const id = useId().replace(/:/g, "");
   return (
-    <svg className="xm-knife" viewBox="0 0 300 36" aria-hidden="true">
+    <svg className="xm-knife" viewBox="0 0 300 56" aria-hidden="true">
       <defs>
         <linearGradient id={`blade-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f4f6f8" />
-          <stop offset=".45" stopColor="#c9ced4" />
+          <stop offset="0" stopColor="#f6f8fa" />
+          <stop offset=".45" stopColor="#cdd2d8" />
           <stop offset=".55" stopColor="#9aa1a9" />
-          <stop offset="1" stopColor="#dfe3e7" />
+          <stop offset="1" stopColor="#e1e5e9" />
         </linearGradient>
         <linearGradient id={`brass-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f6dc93" />
-          <stop offset=".5" stopColor="#c08f32" />
-          <stop offset="1" stopColor="#7d5714" />
+          <stop offset="0" stopColor="#f7df98" />
+          <stop offset=".5" stopColor="#c28f33" />
+          <stop offset="1" stopColor="#7a5413" />
         </linearGradient>
       </defs>
-      {/* 날 — 끝으로 갈수록 가늘어지는 양날 */}
-      <path d="M118 11 L284 15.6 Q300 18 284 20.4 L118 25 Z" fill={`url(#blade-${id})`} stroke="#7d848c" strokeWidth=".6" />
-      <path d="M118 18 L292 18" stroke="#ffffff" strokeOpacity=".7" strokeWidth=".8" />
+      {/* 날 — 넓적한 양날, 끝으로 갈수록 가늘어진다 */}
+      <path d="M112 15 L276 23 Q300 28 276 33 L112 41 Z" fill={`url(#blade-${id})`} stroke="#7d848c" strokeWidth=".8" />
+      <path d="M112 28 L288 28" stroke="#ffffff" strokeOpacity=".75" strokeWidth="1.2" />
       {/* 코등이 */}
-      <rect x="108" y="5" width="11" height="26" rx="3" fill={`url(#brass-${id})`} stroke="#6b4a10" strokeWidth=".6" />
-      {/* 손잡이 — 감긴 장식 */}
-      <path d="M14 12 Q8 18 14 24 L108 26 L108 10 Z" fill={`url(#brass-${id})`} stroke="#6b4a10" strokeWidth=".6" />
-      {[30, 46, 62, 78, 94].map((x) => (
-        <path key={x} d={`M${x} 10.6 q4 7.4 0 14.8`} fill="none" stroke="#6b4a10" strokeOpacity=".55" strokeWidth="1.1" />
+      <rect x="100" y="6" width="14" height="44" rx="4" fill={`url(#brass-${id})`} stroke="#6b4a10" strokeWidth=".8" />
+      {/* 손잡이 — 아이 손가락 굵기, 감긴 장식 */}
+      <path d="M18 16 Q6 28 18 40 L100 42 L100 14 Z" fill={`url(#brass-${id})`} stroke="#6b4a10" strokeWidth=".8" />
+      {[32, 48, 64, 80].map((x) => (
+        <path key={x} d={`M${x} 15 q6 13 0 26`} fill="none" stroke="#6b4a10" strokeOpacity=".55" strokeWidth="1.6" />
       ))}
-      <circle cx="10" cy="18" r="7" fill={`url(#brass-${id})`} stroke="#6b4a10" strokeWidth=".6" />
-      <circle cx="8" cy="15.5" r="2" fill="#fff6d0" opacity=".7" />
+      <circle cx="13" cy="28" r="11" fill={`url(#brass-${id})`} stroke="#6b4a10" strokeWidth=".8" />
+      <circle cx="10" cy="24" r="3" fill="#fff6d0" opacity=".7" />
     </svg>
   );
 }
@@ -331,7 +395,7 @@ function LetterOpener() {
  * 금색 실링왁스 — 녹은 왁스가 퍼진 매끈한 가장자리, 도장이 눌린 오목한 원, 그 안에 전나무 문양.
  * 볼록한 광택은 SVG 조명 필터로 낸다(가장자리를 흐린 알파를 높이로 쓴다).
  */
-function WaxSeal() {
+function WaxSeal({ under = false }: { under?: boolean }) {
   const id = useId().replace(/:/g, "");
   const g = (n: string) => `${n}-${id}`;
   const emblem = (
@@ -371,6 +435,13 @@ function WaxSeal() {
           <feComposite in="SourceGraphic" in2="si" operator="arithmetic" k1="0" k2="1" k3=".75" k4="0" />
         </filter>
       </defs>
+      {under ? (
+        /* 칼로 떠낸 아랫면 — 문양 없이 평평하고 조금 어둡다 */
+        <g filter={`url(#${g("gloss")})`}>
+          <path d={WAX_BLOB} fill={`url(#${g("well")})`} />
+          <path d={WAX_BLOB} fill="#6b470f" opacity=".28" />
+        </g>
+      ) : (
       <g filter={`url(#${g("gloss")})`}>
         <path d={WAX_BLOB} fill={`url(#${g("base")})`} />
         {/* 도장이 눌린 오목한 원 */}
@@ -382,6 +453,7 @@ function WaxSeal() {
         <g fill="#5a3a08" opacity=".75" transform="translate(-.8 -.8)">{emblem}</g>
         <g fill="#b98a31">{emblem}</g>
       </g>
+      )}
     </svg>
   );
 }
